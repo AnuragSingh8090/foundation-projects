@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+        .file-input-container {
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+            margin: 30px;
+            height: 100px;
+            width:100px;
+            border: 1px solid red;
+        }
+        .file-input-container input[type="file"] {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30%;
+            height: 30%;
+            opacity: 1;
+            cursor: pointer;
+            z-index: 1;
+            display: none;
+        }
+        .file-input-button {
+            display: inline-block;
+            padding: 8px 20px;
+            background-color: #006DFF;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="file-input-container">
+        <input type="file" id="fileInput">
+        <label for="fileInput" class="file-input-button">Select File</label>
+    </div>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="body" style="overflow-x: hidden;">
+    <div class="header">
+        <a href="/" style="text-decoration: none; color:black">
+            <div id="h_r">
+                <img id="N" src="Logo.svg" alt="">
+                <div>Now<span id="Ur">Ur</span>Turn</div>
+            </div>
+        </a>
+        <img id="cb1" src="Chatbox - 1.svg" alt="ji">
+    </div>
+    <div class="scr" id="mainBodyContent">   
+        <!-- from here inner html starts -->
+          <section id="name">
+             <div class="userNameSection">
+                Hey
+                <span>Natasha !!</span>
+             </div>
+             <div class="userSubClass">
+                Explore Exclusive Internship Opportunities!
+             </div>
+          </section>
+          <section id="internship">
+           <div class="contributorsContainer">
+               <section class="textAndCheckSection">
+                   <div class="heading">Contribution Type</div>
+                    <div class="dropDownDivContainer">
+                      <div class="inputDiv">
+                         <label for="input" id="input" >Knowledge & Creative Idea</label>
+                         <img src="Down Arrow (blue).svg" alt="Down Arrow" id="dropDownBtn">
+                      </div>
+                      <ul class="dropDownContainer">
+                         <li class="dropDownElement"><input type="radio" name="currency" id="INR"><label for="INR">INR</label></li>
+                         <li class="dropDownElement"><input type="radio" name="currency" id="EUR"><label for="EUR">EUR</label></li>
+                         <li class="dropDownElement"><input type="radio" name="currency" id="AUD"><label for="AUD">AUD</label></li>
+                         <li class="dropDownElement"><input type="radio" name="currency" id="CAD"><label for="CAD">CAD</label></li>
+                         <li class="dropDownElement"><input type="radio" name="currency" id="BRL"><label for="BRL">BRL</label></li>
+                      </ul>     
+                   </div>
+                </section>
+
+               <section class="textAndCheckSection">
+                 <div class="heading">Contribution In</div>
+                 <div class="dropDownDivContainer">
+                   <div class="inputDiv1">
+                      <label for="input" id="input1" >UI & UX for the Platform</label>
+                      <img src="Down Arrow (blue).svg" alt="Down Arrow" id="dropDownBtn1">
+                    </div>
+                   <ul class="dropDownContainer1">
+                      <li class="dropDownElement1"><input type="radio" name="currency" id="INR1"><label for="INR1">INR1</label></li>
+                      <li class="dropDownElement1"><input type="radio" name="currency" id="EUR1"><label for="EUR1">EUR1</label></li>
+                      <li class="dropDownElement1"><input type="radio" name="currency" id="AUD1"><label for="AUD1">AUD1</label></li>
+                      <li class="dropDownElement1"><input type="radio" name="currency" id="CAD1"><label for="CAD1">CAD1</label></li>
+                      <li class="dropDownElement1"><input type="radio" name="currency" id="BRL1"><label for="BRL1">BRL1</label></li>
+                   </ul>     
+                 </div>
+               </section>
+
+               <section class="uploadFilesSection">
+                <div class="heading">Supporting Documents</div>
+                <div class="btnContainer">
+                    <button type="submit" id="uploadFiles">Upload files</button>
+                </div>
+               </section>
+
+               <section class="textAreaSection">
+                <div class="heading">Describe your Contribution (if any)</div>
+                <textarea name="textArea" id="textArea" placeholder="Write here"></textarea>
+               </section>
+               
+
+               <div class="btnContainer">
+                <button type="submit" id="Submit">Submit</button>
+               </div>
+           </div>
+            
+            
+          </section>
+          
+               
+    </div>
+    <div class="f" id="footer">
+        <div class="fc" >
+            <div>
+                <img id="HomeImage" class="m" src="Home - 2.svg" alt="">
+            </div>
+            <span id="HomeText">Home</span>
+        </div>
+        <div class="fc">
+            <div>
+                <img id="DiscussImage" class="m" src="Discuss - 1.svg" alt="">
+            </div>
+            <span id="DiscussText">Discuss</span>
+        </div>
+        <div class="fc" >
+            <div>
+                <img id="JobsImage" class="m" src="Jobs - 1.svg" alt="">
+            </div>
+            <span id="JobsText">Jobs</span>
+        </div>
+        <div class="fc" >
+            <div>
+                <img id="CartImage" class="m" src="Cart - 1.svg" alt="">
+            </div>
+            <span id="CartText">My Cart</span>
+        </div>
+        <div class="fc">
+            <div>
+                <img id="ProfileImage" class="m" src="Profile - 1.svg" alt="">
+            </div>
+            <span id="ProfileText">Profile</span>
+        </div>
+        <a href="/login" style="text-decoration:none;">
+            <div>
+                <img id="ProfileImage" class="m" src="Profile - 1.svg" alt="">
+            </div>
+            <span id="ProfileText">Login</span>
+    </div>
+    </a>
+    </div>
+</body>
+<!-- this is for dropDown -->
+<script>
+  const dropDownBtn = document.getElementById('dropDownBtn');
+    const input = document.querySelector('#input');
+    const inputDiv = document.querySelector('.inputDiv');
+    const dropDownContainer = document.querySelector('.dropDownContainer');
+    const dropDownElement = document.querySelectorAll('.dropDownElement');
+    let flag =0;
+ 
+    function openDropdown(){
+       dropDownBtn.style.transform =" translateY(-50%) rotate(180deg)";
+       dropDownBtn.style.top ="50%";
+       dropDownContainer.style.display="flex";       
+       flag = 1;
+    }
+    function closeDropdown(){
+       dropDownBtn.style.transform =" translateY(-50%) rotate(0deg)";
+       dropDownBtn.style.top ="50%";
+       dropDownContainer.style.display="none";
+       flag = 0;
+    }
+ 
+    dropDownBtn.addEventListener('click',function(){
+     if(flag==0){
+       openDropdown();
+       dropDownElement.forEach(function(elem){
+          elem.addEventListener('click',function(){
+           input.textContent = elem.textContent;
+        //    elem.querySelector('input[type="radio"]').checked="true";
+           closeDropdown();
+          })
+       })
+      flag = 1;
+     }
+   
+     else{
+        closeDropdown();
+       flag = 0;
+     }
+    })
+</script>
+  <!-- this is dropDown2 -->
+<script>
+    const dropDownBtn1 = document.getElementById('dropDownBtn1');
+      const input1 = document.querySelector('#input1');
+      const inputDiv1 = document.querySelector('.inputDiv1');
+      const dropDownContainer1 = document.querySelector('.dropDownContainer1');
+      const dropDownElement1 = document.querySelectorAll('.dropDownElement1');
+      let flag1 =0;       
+      function openDropdown1(){
+         dropDownBtn1.style.transform =" translateY(-50%) rotate(180deg)";
+         dropDownBtn1.style.top ="50%";
+         dropDownContainer1.style.display="flex";       
+         flag1 = 1;
+      }
+      function closeDropdown1(){
+         dropDownBtn1.style.transform =" translateY(-50%) rotate(0deg)";
+         dropDownBtn1.style.top ="50%";
+         dropDownContainer1.style.display="none";
+         flag1 = 0;
+      }
+    
+      dropDownBtn1.addEventListener('click',function(){
+       if(flag1==0){
+         openDropdown1();
+         dropDownElement1.forEach(function(elem){
+            elem.addEventListener('click',function(){
+             input1.textContent = elem.textContent;
+          //    elem.querySelector('input[type="radio"]').checked="true";
+             closeDropdown();
+            })
+         })
+        flag1 = 1;
+       }
+     
+       else{
+          closeDropdown1();
+         flag1 = 0;
+       }
+      })
+  </script>
+
+</html>

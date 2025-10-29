@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(7, 7, 7);
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .fan-container{
+            border:3px solid white;
+            height: 200px;
+            width: 200px;
+            border-radius: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding:7px;
+            position: relative;
+            animation-iteration-count: infinite;
+            animation-fill-mode: forwards;
+            animation-timing-function: linear;
+        }
+        @keyframes move {
+            100%{
+                transform: rotate(360deg);
+            }
+            
+        }
+
+        .fan-wheel{ 
+            height: 94%;
+            width: 20px;
+            background-color: wheat;
+            border-radius: 8px;
+            position: absolute;
+        }
+        .fw2{
+            transform: rotate(90deg);
+        }
+        .center{
+            height: 16%;
+            width: 16%;
+            background-color: red;
+            z-index: 5;
+            border-radius: 100%;
+        }
+        button{
+            padding: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 10px;
+            margin:10px;
+            cursor: pointer;
+        }
+        #on{
+            background-color: rgb(85, 222, 16);
+            
+        }
+        #off{
+            background-color: rgb(234, 44, 18);
+        }
+        #one,#two,#three,#four{
+            background-color: rgb(198, 16, 222);
+            display: none;
+        }
+        .button-container{
+            /* border: 1px solid red; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+        <div class="fan-container">
+            <div class="fan-wheel"></div>
+            <div class="center"></div>
+            <div class="fan-wheel fw2"></div>
+        </div>
+
+        <div class="button-container">
+            <button id="on">ON</button>
+            <button id="off">OFF</button>
+            <button id="one">1</button>
+            <button id="two">2</button>
+            <button id="three">3</button> 
+            <button id="four">4</button>
+        </div>
+
+</body>
+<script>
+    let on = document.querySelector("#on");
+    let off = document.querySelector("#off");
+    let one = document.querySelector("#one");
+    let two = document.querySelector("#two");
+    let three = document.querySelector("#three");
+    let four = document.querySelector("#four");
+    let fan = document.querySelector(".fan-container");
+
+    let speedButtons = () => {
+        on.addEventListener('click',function(){ 
+                one.style.display = "flex";
+                two.style.display = "flex";
+                three.style.display = "flex";
+                four.style.display = "flex";
+                fan.style.animationDuration = "4s";
+                fan.style.animationName = "move";
+                one.addEventListener('click',function(){
+                    fan.style.animationDuration = "2s";
+                })
+                two.addEventListener('click',function(){
+                    fan.style.animationDuration = "1s";
+                })
+                three.addEventListener('click',function(){
+                    fan.style.animationDuration = "0.5s";
+                })
+                four.addEventListener('click',function(){
+                    fan.style.animationDuration = "0.1s";
+                })
+        })
+        off.addEventListener('click',function(){ 
+                one.style.display = "";
+                two.style.display = "";
+                three.style.display = "";
+                four.style.display = "";
+                fan.style.animationName = "";
+        })
+    }
+    speedButtons();
+
+</script>
+</html>

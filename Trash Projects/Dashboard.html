@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+    <style>
+        *{
+            margin:0px;
+            padding:0px;
+            box-sizing: border-box;
+            color:white;
+            list-style: none;
+            text-decoration: none;
+            user-select: none;
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        .flex
+        {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        :root{
+            --background-dark:rgb(26, 28, 36);
+            --body-background:rgb(9, 11, 19);
+        }
+        body{
+            background-color: var(--body-background);
+            height:100vh;
+            width:100vw;
+        }
+                                      /* this is header css */
+        .header{
+             background-color: var(--background-dark);
+             height:6%;
+             width:100%;
+             display: flex;
+             padding:10px;
+             padding-left:20px;
+             color:white;
+        }
+                                      /* This is Navbar Section */
+        main{
+            display: flex;
+            height: 94%;
+            width:100%;
+        }
+        .slidebar{
+            width:15%;
+            height: 100%;
+            padding:8px;
+            background-color: var(--background-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .navbar ul{
+            display: flex;
+            flex-direction: column;
+            padding:0px 10px;
+            gap:3px;
+        }
+        .navbar ul li{
+            font-size: 11.750px;
+            padding:5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            color:white;
+            transition: 0.2s ease;
+            
+        }
+        #webinar{
+          background-color: white;  
+          color:black;                                   /* <======This is for selectec Button */
+        }
+        .navbar ul li:hover{
+           color:black;
+           background-color: rgb(190, 190, 190);
+           transition: 0.3s ease;
+        }
+        .navbar ul li:active{
+           transform: scale(96%);
+        }
+        .login_section{
+            display: flex;
+            flex-direction: column;
+            gap:5px;
+        }
+        .login_section button{
+            width:100%;
+            padding:5px;
+            background-color: var(--body-background);
+            color: white;
+            border-radius: 5px;
+            outline: none;
+            border:none;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .login_section button:active{
+            transform: scale(95%);
+        }
+        #login{
+            background-color: red;
+        }
+                                       /* This is main content Css */
+        
+        .main_content{
+            width:85%;
+            padding:10px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+        }                               
+        .main_content .main_content_text{
+           text-align: center;
+           width:100%;
+           font-weight: 600;
+           color: rgb(226, 226, 52);
+        }
+        .content_container{
+            display: flex;
+            justify-content: space-evenly;
+            height:80%;
+            /* gap:20px; */
+        }
+        .content_left{
+            width:45%;
+            padding:10px;
+            border:1.5px solid white;
+            border-radius: 10px;
+            background-color: var(--background-dark);
+            flex-direction: column;
+            justify-content: space-between;
+        
+        }
+        form{
+            height: 75%;
+            width:100%;
+            /* border:1px solid red; */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .content_left .image_section{
+            width:100%;
+            height:63%;
+            background-color: var(--body-background);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+        }
+        .content_left .image_section a{
+            font-size: 12px;
+            color:rgb(99, 99, 175);
+        }
+        .webinar_title_text{
+            font-size: 11px;
+            padding-left: 10px;
+            padding-bottom: 8px;
+            color: rgb(226, 226, 52);
+        }
+        #textarea{
+            width:100%;
+            background-color: var(--body-background);
+            border-radius: 5px;
+            padding:5px;
+            outline: none;
+            border: none;
+            resize: none;
+            position: relative;
+        }
+        
+        #day,#month,#year{
+            background-color: var(--body-background);
+            border: none;
+            border-radius:5px;
+            padding:10px;
+            font-size: 11px;
+            width:100px;
+            margin-right:10px;
+            color:rgb(99, 99, 175);
+            outline: none;
+        }
+        .date_section option{
+           font-size: 11px;
+        }
+        .button_section button{
+            background-color: white;
+            color:black;
+            outline:none;
+            border:none;
+            border-radius:5px;
+            padding:8px;
+            width:120px;
+            font-size: 10px;
+            cursor: pointer;
+        }
+        .button_section button:active{
+            transform: scale(98%);
+        }
+        .content_right{
+            width:45%;
+            display:flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .content_right .blank_section{
+            border:1.5px solid white;
+            border-radius: 10px;
+            height:23.5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color:rgb(99, 99, 175);
+            background-color: var(--background-dark);
+        }
+    
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo"><img src="logo.png" alt="Logo"></div>
+    </header>
+
+    <main>
+        <section class="slidebar">
+            <div class="navbar">
+                <ul>
+                    <li>Dashboard</li>
+                    <li>User Profiles</li>
+                    <li>Purchase History</li>
+                    <li>App Log History</li>
+                    <li id="webinar">Webinar</li>
+                    <li>Product Category</li>
+                    <li>Contributors Community</li>
+                    <li>Internship</li>
+                    <li>Discuss</li>
+                    <li>Jobs</li>
+                    <li>Notification</li>
+                    <li>Online Internship</li>
+                    <li>Certifications</li>
+                    <li>Projects</li>
+                    <li>Resume</li>
+                    <li>Recruiters</li>
+                    <li>Wallet</li>
+                    <li>Chat & Support</li>
+                </ul>
+            </div>
+            <div class="login_section">
+                <a href="#"><button type="submit">Previous login history</button></a>
+                <a href="#"><button type="submit">Password reset</button></a>
+                <a href="#"><button type="submit" id="login">Logout</button></a>
+            </div>
+        </section>
+        <section class="main_content">
+            <div class="main_content_text">Webinar</div>
+            <div class="content_container">
+                <div class="content_left flex">
+                    <form>
+                        <div class="image_section">
+                            <a href="#">Upload Webinar Image</a>
+                        </div>
+                        <div class="text_section">
+                            <div class="webinar_title_text">Webinar Title</div>
+                            <textarea name="desctiption" id="textarea" cols="3" rows="3" placeholder="Type here"></textarea>
+                        </div>
+                        <div class="date_section">
+                            <select id="day" name="day" title="Day">
+                               <option value="Day" selected>Day</option>
+                               <option value="1">1</option>
+                               <option value="2">2</option>
+                               <option value="3">3</option>
+                               <option value="4">4</option>
+                               <option value="5">5</option>
+                               <option value="6">6</option>
+                               <option value="7">7</option>
+                               <option value="8">8</option>
+                               <option value="9">9</option>
+                               <option value="10">10</option>
+                               <option value="11">11</option>
+                               <option value="12">12</option>
+                               <option value="13">13</option>
+                               <option value="14">14</option>
+                               <option value="15">15</option>
+                               <option value="16">16</option>
+                               <option value="17">17</option>
+                               <option value="18">18</option>
+                               <option value="19">19</option>
+                               <option value="20">20</option>
+                               <option value="21">21</option>
+                               <option value="22">22</option>
+                               <option value="23">23</option>
+                               <option value="24">24</option>
+                               <option value="25">25</option>
+                               <option value="26">26</option>
+                               <option value="27">27</option>
+                               <option value="28">28</option>
+                               <option value="29">29</option>
+                               <option value="30">30</option>
+                            </select>
+
+                            <select id="month" name="month" title="Month">
+                               <option value="Month" selected>Month</option>
+                               <option value="January">January</option>
+                               <option value="February">February</option>
+                               <option value="March">March</option>
+                               <option value="April">April</option>
+                               <option value="May">May</option>
+                               <option value="June">June</option>
+                               <option value="July">July</option>
+                               <option value="August">August</option>
+                               <option value="September">September</option>
+                               <option value="October">October</option>
+                               <option value="November">November</option>
+                               <option value="December">December</option>
+                            </select></label>
+
+                            <select id="year" name="year" title="Year">
+                               <option value="Year" selected>Year</option>
+                               <option value="2000">2000</option>
+                               <option value="2001">2001</option>
+                               <option value="2002">2002</option>
+                               <option value="2003">2003</option>
+                               <option value="2004">2004</option>
+                               <option value="2005">2005</option>
+                               <option value="2006">2006</option>
+                               <option value="2007">2007</option>
+                               <option value="2008">2008</option>
+                               <option value="2009">2009</option>
+                               <option value="2010">2010</option>
+                               <option value="2011">2011</option>
+                               <option value="2012">2012</option>
+                               <option value="2013">2013</option>
+                               <option value="2014">2014</option>
+                               <option value="2015">2015</option>
+                               <option value="2016">2016</option>
+                               <option value="2017">2017</option>
+                               <option value="2018">2018</option>
+                               <option value="2019">2019</option>
+                               <option value="2020">2020</option>
+                               <option value="2021">2021</option>
+                               <option value="2022">2022</option>
+                               <option value="2023">2023</option>
+                               <option value="2024">2024</option>
+                            </select></label>
+                        </div>
+                    </form>
+                    <div class="button_section">
+                        <a href=""><button type="submit">Publish</button></a>
+                    </div>
+                </div>
+                <div class="content_right">
+                    <div class="blank_section">Empty</div>
+                    <div class="blank_section">Empty</div>
+                    <div class="blank_section">Empty</div>
+                    <div class="blank_section">Empty</div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

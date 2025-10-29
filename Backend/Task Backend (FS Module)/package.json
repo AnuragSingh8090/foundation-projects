@@ -1,0 +1,25 @@
+{
+  "name": "test-backend",
+  "version": "1.0.0",
+  "description": "A test projet where data from frontend send to backend using fs module",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "npx nodemon index.js"
+  },
+  "keywords": [
+    "javascript",
+    "backend",
+    "fsmodule",
+    "google",
+    "keep"
+  ],
+  "author": "Anurag",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.1",
+    "nodemon": "^3.1.7",
+    "touch": "^3.1.1"
+  }
+}

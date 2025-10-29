@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content:center;
+            background-color: black;
+            box-sizing: border-box;
+            overflow: hidden;
+            flex-direction: column;
+            gap:10px
+        }
+        .menu{
+            border:3px solid rgb(0, 208, 255);
+            width:736px;
+            border-radius:10px;
+            height:70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+
+        }
+        .box{
+            height: 80%;
+            width: 60px;
+            border-radius: 10px;
+            font-size: 30px;
+            color:white;
+            font-weight:700;
+            border:2px solid rgb(212, 8, 212);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .box:hover{
+            background-color: rgb(129, 129, 143);
+        }
+        #score{
+            color:red;
+        }
+        .container{
+            border:3px solid rgb(31, 254, 46);
+            height:400px;
+            width:736px;
+            border-radius: 10px;
+            padding:5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        .container::after{
+            content: "⚠ Please use Desktop Mode for Mobile !!";
+            color:red;
+            position: absolute;
+            bottom: -30px;
+            left: 5px;
+        }
+        h1{
+            color:rgb(19, 159, 240);
+        }
+        .bubble{
+            border-radius:50%;
+            height:70px;
+            width:70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgb(233, 204, 12);
+            margin:5px;
+            color:white;
+            font-size:35px;
+            font-weight:700;
+            cursor: pointer;
+            user-select: none;
+        }
+        #btn{
+            border-radius: 10px;
+            background-color: aqua;
+            padding:10px;
+            font-size: 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        #btn:active{
+            transform:scale(90%);
+        }
+        .container h2{
+            color:red;
+        }
+        .container h1{
+            color : white;
+        }
+        .container span {
+            color : green; 
+        }
+        #timer{
+            position: relative;
+        }
+        #timer{
+            height: 100%;
+            width:100%;
+            color:orange;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container h4{
+            font-size: 30px;
+            color:orange;
+        }
+</style>
+</head>
+<body>
+    <div class="menu">
+        <h1>Hit :</h1>
+        <div class="target-box box" id="target"></div>
+        <h1>Score :</h1>
+        <div class="score-box box" id="score"></div>
+        <h1>Timer :</h1>
+        <div class="timer-box box" ><div id="timer"></div></div>
+    </div>
+    <div class="container">
+    </div>
+    <button id="btn">Start</button>
+</body>
+<script>
+    let target = document.getElementById("target");
+    let container = document.getElementsByClassName("container")[0];
+    let score = document.getElementById("score");
+    var timer = document.getElementById("timer");
+    let bubble = document.getElementsByClassName("bubble");
+    let btn = document.getElementById("btn");
+    let Score = 0;
+    var flag = 0;
+    var randomTarget = 0;
+    var sugest = "";
+    function generateBubbles (){
+      for(let i=1;i<=36;i++){
+      var bubbles = document.createElement("div");
+      bubbles.className="bubble";
+      bubbles.id=`b${i}`;
+      container.appendChild(bubbles);
+      }
+     }
+    function generateBubblesNumber (){
+        for(let i=0;i<bubble.length;i++){
+            bubble[i].addEventListener('click',function(){
+            var bubbleSelect = Number(bubble[i].textContent);   
+            if(bubbleSelect == randomTarget){
+                generateTarge();
+                // generateBubbles();
+                Score +=10;
+                score.textContent=Score;
+                bubble[i].style.backgroundColor = "green";
+            } 
+            else{
+                generateTarge();
+                Score -=5;
+                score.textContent=Score;
+                bubble[i].style.backgroundColor = "red";
+                
+            }   
+            if(Score>0){
+                    score.style.color = "green";
+                }
+                else{
+                    score.style.color = "red"
+                }     
+        })
+        
+        }
+    }
+    function clearContent (){
+        container.innerHTML = "";
+     } 
+    function generateTarge(){
+        randomTarget = Math.floor(Math.random()*10);
+        target.textContent = randomTarget;
+    } 
+    function timerStart (){
+        var totalTime = 30;
+        timer.style.fontSize ="30px";
+        timer.textContent = totalTime;
+        let timeInterval = setInterval(function(){
+            if(totalTime>0){
+                totalTime --;
+                timer.textContent = totalTime;
+                timer.style.color="orange";
+                if(totalTime<10){
+                   timer.style.color ="red";
+                  }
+                  console.log("Working If");  
+            }
+        
+            else{
+                 let font = "How are you !!";
+                clearInterval(timeInterval);
+                clearContent();
+                displaySuggestion();
+                btn.textContent = "Finish";
+                timer.style.color ="red";
+                container.innerHTML = `<h2>Game Over!! </h2><&nbsp><&nbsp><&nbsp> <h1>Your Score is <span>${Score}</span></h1><h4>${sugest}</h4>`
+                sugest = "";
+            }
+            
+        },1000);
+
+      
+    }
+   btn.addEventListener('click',function(){
+     if (flag==0){
+        btn.textContent="Stop";
+        btn.style.color="red";
+        clearContent();
+        generateTarge();
+        timerStart();
+        generateBubbles();
+        generateBubblesNumber();
+        Score = 0;
+        score.textContent = "0";
+        for(let i=0;i<bubble.length;i++){
+           let random = Math.floor(Math.random()*10);
+           bubble[i].textContent=random;
+        }
+        timer.style.display="flex";
+        
+       
+        flag =1;
+     }
+     else{
+        btn.textContent = "Start";
+        btn.style.color = "";
+        target.textContent = "";
+        score.textContent = "";
+        for(let i=0;i<bubble.length;i++){
+           bubble[i].textContent="";
+        }
+        timer.style.display="none";
+        flag =0;
+     }
+   })
+   function displaySuggestion(){
+     if(Score >= 100){
+        sugest = "Wow.. Bhai ek No. !! 😍";
+        console.log(Score);
+     }
+     else if(Score >= 50 && Score < 100){
+        sugest = "Shi ja rhe ho bhai !! 😉";
+        console.log(Score);
+     }
+     else if(Score >= 20 && Score < 50){
+        sugest = "Zyada Kuch khaas nhi hai  !! 🤥";
+        console.log(Score);
+     }
+     else if( Score >= 0 && Score <10){
+        sugest = "Kya krr rha hai bhai !! 😒";
+        console.log(Score);
+     }
+     else if( Score <= -10 && Score > -20){
+        sugest = "Bhai tu ja Pogo Dekh !! 😳";
+        console.log(Score);
+     }
+     else if( Score < -20 ){
+        sugest = "Tere se na ho payega beta !! 🤧";
+        console.log(Score);
+     }
+     else{
+        sugest = "Umm Chal chal thik hai !! 😶"
+        console.log(Score);
+     }
+   }
+   
+   
+</script>
+</html>

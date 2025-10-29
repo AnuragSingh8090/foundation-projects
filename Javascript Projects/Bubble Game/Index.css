@@ -1,0 +1,164 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  background-color: black;
+  color: white;
+  height: 100vh;
+}
+
+.gameContainer {
+  width: 85.5vw;
+  padding: 10px;
+  border-radius: 18px;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gameScore {
+  padding: 10px 0;
+  border: 2px solid red;
+  width: 100%;
+  border-radius: 18px;
+  justify-content: space-around;
+  box-shadow: rgb(243 10 10 / 25%) 0px 0px 55px 7px;
+}
+
+.gameScore .scoreBox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  gap: 20px;
+}
+
+.scoreBox .optionName {
+  font-size: 25px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+.scoreBox #hit,
+#score,
+#timer {
+  border: 2px solid green;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100%;
+  border-radius: 10px;
+  font-size: 25px;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif;
+  color: yellow;
+}
+.bubbleContainer {
+  border-radius: 18px;
+  height: 70vh;
+  width: 100%;
+  border: 2px solid blue;
+  display: flex;
+  flex-direction: column;
+  box-shadow: rgba(11, 63, 204, 0.25) 0px 0px 55px 7px;
+}
+.bubbles {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  overflow-y: scroll;
+  justify-content: space-between;
+  padding: 10px;
+}
+
+.bubble {
+  border-radius: 12px;
+  cursor: pointer;
+  height: 60px;
+  width: 60px;
+  background-color: green;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif;
+  font-size: 3vw;
+  user-select: none;
+  padding: 5px;
+  animation: show 0.5s ease 1;
+}
+
+.bubble:active {
+  transform: scale(0.95);
+}
+
+.bubble:hover {
+  background-color: #68c068;
+}
+button {
+  background-color: green;
+  padding: 5px 10px;
+  border-radius: 8px;
+  outline: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  cursor: pointer;
+  user-select: none;
+}
+button:active {
+  transform: scale(0.95);
+}
+
+.scoreCard {
+  width: 100%;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-direction: column;
+  display: none;
+  height: 100%;
+  touch-action: none;
+  animation: show 1s ease 1;
+}
+
+@keyframes show {
+  from {
+    transform: scale(40%);
+  }
+  to {
+    transform: scale(100%);
+  }
+}
+.scoreCard h2 {
+  font-size: 25px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: rgb(255, 0, 0);
+}
+
+.scoreCard div {
+  font-size: 22px;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  color: white;
+}
+
+.scoreCard h3 {
+  font-size: 22px;
+  color: orangered;
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+}
+
+.scoreCard #result {
+  color: green;
+}

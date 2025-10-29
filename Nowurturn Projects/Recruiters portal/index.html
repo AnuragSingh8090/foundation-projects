@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+    <!-- <link rel="stylesheet" href="\static\jobs\desktop-view\recruiters\admin.css"> -->
+
+</head>
+<body>
+    <section id="header">
+        <div class="name_section">
+            <h1>Hey <span>Natasha !!</span></h1>
+            <h2>Welcome to Recruiter Portal</h2>
+        </div>
+    </section>
+    <section id="portal_body">
+      <div class="pTop_text">
+         Discover What Our Recruiter Portal Can Achieve for You!
+      </div>
+      <div class="pMid_text">
+        It's your gateway to effortlessly create and publish job vacancies, seamlessly 
+        manage digital resumes, filter applicants with precision, and even kickstart conversations
+        with potential hiers.
+      </div>
+      <div class="pBottom_text">
+        Ready to revolutionize your recruitment process?
+      </div>
+    </section>
+    <section id="register_btn">
+      <button id="register" class="buttons" type="submit">Register now</button>
+    </section>
+
+
+    <section id="form">
+       <div class="logo_container">
+           <div class="logo">
+             <span>No <br> Logo</span>
+             <img src="Google.jpeg" alt="">
+           </div>
+           <button id="upload_logo" class="buttons" onclick="document.getElementById('uploadLogo').click()">Upload logo</button>
+          <input type="file" id="uploadLogo" style="display: none;">
+
+       </div>
+       <div class="company_container">
+           <div class="cName sHeading">Company Name</div>
+           <input type="text" class="sInput" placeholder="Type here">
+       </div>
+       <div class="designation_container">
+           <div class="cName sHeading">Designation</div>
+           <input type="text" class="sInput" placeholder="Type here">
+       </div>
+       <div class="identity_container">
+            <div class="cName sHeading">Verify your identity</div>
+            <div class="dropDownDivContainer">
+               <div class="inputDiv">
+                  <label for="input" id="input" >Select</label>
+                  <img src="Down Arrow (blue).svg" alt="Down Arrow" id="dropDownBtn">
+               </div>
+            </div>
+            <button id="upload_identity" class="filled_buttons" onclick="document.getElementById('uploadIdentity').click()">Upload</button>
+            <input type="file" id="uploadIdentity" style="display: none;">
+       </div>
+       <div class="employment_container">
+          <div class="cName sHeading">Verify Employment</div>
+          <div class="dropDownDivContainer">
+            <div class="inputDiv1">
+               <label for="input" id="input1" >Select</label>
+               <img src="Down Arrow (blue).svg" alt="Down Arrow" id="dropDownBtn1">
+             </div>   
+          </div>
+          <button id="upload_employment" class="filled_buttons" onclick="document.getElementById('uploadEmployment').click()">Upload</button>
+          <input type="file" id="uploadEmployment" style="display: none;">
+
+       </div>
+       <div class="about_container">
+         <div class="cName sHeading">About Company</div>
+         <textarea name="text" class="sInput" id="textArea" placeholder="Write here"></textarea>
+       </div>
+       <div class="location_container">
+          <div class="cName sHeading">Office Locations (add atleast 1 address)</div>
+          <input type="text" class="sInput" placeholder="Google maps link">
+          <input type="text" class="sInput" placeholder="Google maps link">
+          <input type="text" class="sInput" placeholder="Google maps link">
+          <button id="add_location" class="filled_buttons" type="submit">Add More Addresses</button>
+        </div>
+       <div class="submit_container">
+          <button id="submit_approve" class="filled_buttons" type="submit" disabled>Submit for approval</button>
+       </div>
+    </section>
+    <section id="overlay">
+      <div class="dropDownContainer">
+         <div class="smallBar"></div>
+         <div class="dropDownHeading sHeading">Verify your identity</div>
+         <ul>
+          <li class="dropDownElement">AADHAAR</li>
+          <li class="dropDownElement">Voter ID Card</li>
+          <li class="dropDownElement">PAN</li>
+          <li class="dropDownElement">Driving Licence</li>
+          <li class="dropDownElement">Passport</li>
+         </ul>
+       </div>     
+    </section>
+    <section id="overlay1">
+      <div class="dropDownContainer1">
+         <div class="smallBar"></div>
+         <div class="dropDwonHeading sHeading">Verify Employment</div>
+         <ul>
+            <li class="dropDownElement1">Company-issued ID card</li>
+            <li class="dropDownElement1">Employment contract or offer letter</li>
+            <li class="dropDownElement1">Pay stubs or salary slips</li>
+            <li class="dropDownElement1">Offcial letter from employer confirming employment</li>
+         </ul>
+      </div>   
+    </section>
+
+</body>
+
+<!-- this is for hide and show form -->
+<script>
+  const header = document.getElementById('header');
+  const portalBody = document.getElementById('portal_body');
+  const submitBtn = document.getElementById('register');
+  const form = document.getElementById('form');
+  let flags = 0;
+
+  function hideAll(){
+     header.style.display = 'none';
+     portalBody.style.display = 'none'; 
+     submitBtn.style.display = 'none'; 
+     form.style.display = "flex";
+     flags = 1;
+  }
+
+  function showAll(){
+    header.style.display = 'flex';
+    portalBody.style.display = 'flex'; 
+    submitBtn.style.display = 'flex'; 
+    form.style.display = "none";
+    flags = 0;
+  }
+
+  submitBtn.addEventListener('click',function(){
+    if(flags == 0){
+      hideAll();
+    }
+    else{
+       showAll();
+    }
+  })
+  
+
+</script>
+
+<!-- this is for Dropdown 1 -->
+<script>
+  const dropDownBtn = document.getElementById('dropDownBtn');
+    const input = document.querySelector('#input');
+    const inputDiv = document.querySelector('.inputDiv');
+    const dropDownContainer = document.querySelector('.dropDownContainer');
+    const dropDownElement = document.querySelectorAll('.dropDownElement');
+    const overlay = document.getElementById('overlay');
+    let flag =0;
+ 
+    function openDropdown(){
+       dropDownBtn.style.transform =" translateY(-50%) rotate(180deg)";
+       dropDownBtn.style.top ="50%";
+       dropDownContainer.style.display="flex"; 
+       overlay.style.display="flex";      
+       flag = 1;
+    }
+    function closeDropdown(){
+       dropDownBtn.style.transform =" translateY(-50%) rotate(0deg)";
+       dropDownBtn.style.top ="50%";
+       dropDownContainer.style.display="none";
+       overlay.style.display="none";
+       flag = 0;
+    }
+ 
+    inputDiv.addEventListener('click',function(){
+     if(flag==0){
+       openDropdown();
+       dropDownElement.forEach(function(elem){
+          elem.addEventListener('click',function(){
+           input.textContent = elem.textContent;
+           inputDiv.style.color = "black";
+        //    elem.querySelector('input[type="radio"]').checked="true";
+           closeDropdown();
+          })
+       })
+      flag = 1;
+     }
+   
+     else{
+        closeDropdown();
+       flag = 0;
+     }
+    })
+
+    overlay.addEventListener('click', closeDropdown);
+</script>
+
+ <!-- this is dropDown2 -->
+ <script>
+  const dropDownBtn1 = document.getElementById('dropDownBtn1');
+    const input1 = document.querySelector('#input1');
+    const inputDiv1 = document.querySelector('.inputDiv1');
+    const dropDownContainer1 = document.querySelector('.dropDownContainer1');
+    const dropDownElement1 = document.querySelectorAll('.dropDownElement1');
+    const overlay1 = document.getElementById('overlay1');
+    let flag1 =0;
+ 
+    function openDropdown1(){
+       dropDownBtn1.style.transform =" translateY(-50%) rotate(180deg)";
+       dropDownBtn1.style.top ="50%";
+       dropDownContainer1.style.display="flex"; 
+       overlay1.style.display="flex";      
+       flag1 = 1;
+    }
+    function closeDropdown1(){
+       dropDownBtn1.style.transform =" translateY(-50%) rotate(0deg)";
+       dropDownBtn1.style.top ="50%";
+       dropDownContainer1.style.display="none";
+       overlay1.style.display="none";
+       flag1 = 0;
+    }
+ 
+    inputDiv1.addEventListener('click',function(){
+     if(flag1==0){
+       openDropdown1();
+       dropDownElement1.forEach(function(elem){
+          elem.addEventListener('click',function(){
+           input1.textContent = elem.textContent;
+           inputDiv1.style.color = "black";
+           
+           closeDropdown1();
+          })
+       })
+      flag1 = 1;
+     }
+   
+     else{
+        closeDropdown1();
+       flag1 = 0;
+     }
+    })
+
+    overlay1.addEventListener('click', closeDropdown1);
+</script>
+</html>

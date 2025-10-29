@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        .flex {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body {
+            height: 100vh;
+            background-color: white;
+        }
+
+        .book-container {
+            height: 500px;
+            width: 360px;
+            position: relative;
+            transition: 0.8s ease;
+            transform: scale(80%);
+        }
+
+        .cover-page {
+            height: 100%;
+            width: 100%; 
+            position: absolute;
+            border-top-right-radius: 15px;
+            border-bottom-right-radius: 15px;   
+        }
+        .front{
+            z-index: 99;
+            transition: 1.5s ease-in-out;
+            cursor:pointer;
+            background-image: url(stuff/cover.jpg);
+            background-position: center;
+            background-size: cover;
+            overflow: hidden;
+            flex-direction: column;
+            /* box-shadow:  -18px -6px 10px 0px rgb(0 0 0 / 69%); */
+            transform-origin: left center;
+        }
+        .end {
+            z-index: -2;
+            background-image: url(stuff/cover.jpg);
+            background-position: center;
+            background-size: cover;
+            box-shadow:  11px -5px 10px 0px rgb(0 0 0 / 69%);
+        }
+         .page1{
+            z-index: 3;
+         }
+         .page2{
+            z-index: 2;
+         }
+         .page3{
+            z-index: 1;
+         }
+        .pages{
+            position: absolute;
+            left:0px;
+            top:13px;
+            background-color:#F5E0FF;
+            height: 95%;
+            width:97%;
+            border-top-right-radius: 15px;
+            border-bottom-right-radius: 15px;
+            transition: 1.5s ease;
+            flex-direction: column;
+            transform-origin: left center;
+            border-left: 2px solid black;
+            box-shadow: 5px 1px 11px 0px rgb(0 0 0 / 51%) , inset 5px 0px 16px 0px rgb(0 0 0 / 51%);
+        } 
+
+        .photo-container{
+            display: flex;
+            gap:20px;
+            margin-bottom:20px;
+        }
+        .photo{
+            height:140px;
+            width:140px;
+            position: relative;
+        }
+        .photo img{
+            height:90%;
+            width:90%;
+            opacity: 70%;
+            border-radius: 10px;
+            transition: 0.3s ease-out;
+            cursor: pointer;
+        }
+        .photo #img1{
+            width:70%;
+        }
+        .photo #img1:active{
+            width:190%;
+            left:20px;
+        }
+
+        .photo img:hover{
+            transition: 0.5s ease;
+            opacity: 100%;
+            transform-origin: bottom right;
+            transform: rotate(10deg) scale(105%);
+        }
+        .photo img:active{
+            height:310px;
+            width:310px;
+            position: absolute;
+            transform: none;
+            z-index: 9;
+        }
+        .page_header{
+            font-size: 30px;
+            position: relative;
+            top:-30px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        .page_header2{
+            font-size: 30px;
+            position: absolute;
+            top:30px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        #img1{
+            top:0px;
+            left:0px;
+        }
+        #img2{
+            top:0px;
+            right:0px;
+            
+        }
+        #img3{
+            bottom:-10px;
+            left:-5px;
+        }
+        #img4{
+            bottom:-10px;
+            right:-5px;
+        }
+        .footer{
+            width:100%;
+            height:20%;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            position: absolute;
+            bottom:0px;
+            background-color:#563f7f;
+            
+        }
+        .fa-arrow-right{
+            font-size: 30px;
+            cursor: pointer;
+            position: absolute;
+            bottom:10px;
+            right:15px;
+        }
+        .text-container{
+            height: 80%;
+            width:80%;
+            position: relative;
+        }
+        .text-container span{
+            position: absolute;
+        }
+
+        #text1{
+            top:40px;
+            left:8px;
+            font-family: "Sacramento", cursive;
+            font-weight: 700;
+            font-style: normal;
+            font-size: 35px;
+            color:#563f7f;
+
+        }
+        #text2{
+            top:95px;
+            left:20px;
+            font-family: "Sacramento", cursive;
+            font-weight: 900;
+            font-style: normal;
+            font-size: 35px;
+            color:#F97E29;
+
+        }
+        #text3{
+            top:165px;
+            left:80px;
+            font-family:"Sacramento", cursive;
+            font-weight: 900;
+            font-style: normal;
+            font-size: 40px;
+            color:rgb(245, 53, 53);
+
+        }
+        #text4{
+            top:240px;
+            left:55px;
+            font-family:"Sacramento", cursive;
+            font-weight: 1000;
+            font-style: normal;
+            font-size: 45px;
+            color:#D55FB7;
+
+        }
+        #text5{
+            top:235px;
+            left:145px;
+            font-family:"Sacramento", cursive;
+            font-weight: 1000;
+            font-style: normal;
+            font-size: 45px;
+            animation: heart 1s linear infinite;
+        }
+        @keyframes heart {
+            50%{
+                transform: scale(80%);
+            }
+        }
+       .text-container .cake{
+        background-image: url(stuff/cake.png);
+        background-size: cover;
+        background-position: center;
+        height:100px;
+        width:100px;
+        bottom:10px;
+        left:28%;
+        position: absolute;
+       }
+       .text-container .babu{
+        background-image: url(stuff/babu_image.jpeg);
+        background-size: cover;
+        background-position: center;
+        height:120px;
+        width:120px;
+        bottom:20px;
+        left:25%;
+        position: absolute;
+        display: none;
+       }
+       .profile_image{
+            background-image: url(stuff/profile.jpeg);
+            background-size: cover;
+            background-position: center;
+            border-radius: 100%;
+            height:160px;
+            width:160px;
+            position: absolute;
+            left: 22%;
+            top:17%;
+            border:2px solid #563f7f;
+            transform: rotateY(180deg) translateY(30%);
+            box-shadow: 7px 4px 13px 1px rgb(0 0 0 / 69%);
+            opacity: 0;
+            animation: photo 1.5s ease 1 forwards;
+            display: none;
+            transition: 0.3s ease-out;
+            z-index: -1;
+       }
+       .profile_image:hover{
+           transform: scale(110%);
+           transition: 0.5s ease;
+       }
+       @keyframes photo {
+        100%{
+            opacity: 1;
+            transform:rotateY(180deg) translateY(0%);
+        }
+       }
+       .memory-container{
+         gap:13px;
+         margin-top:13px;
+       }
+       .images{
+        height:50px;
+        width:50px;
+        background-position: center;
+        background-size:cover;
+        border-radius:10px;
+        transition:0.3s ease-out;
+        cursor: pointer;
+   
+       }
+       #image1{
+        background-image: url(stuff/glry1.jpeg);
+       }
+       #image2{
+        background-image: url(stuff/glry2.jpeg);
+       }
+       #image3{
+        background-image: url(stuff/glry3.jpeg);
+       }
+       #image4{
+        background-image: url(stuff/glry4.jpeg);
+       }
+       #image5{
+        background-image: url(stuff/glry5.jpeg);
+       }
+       #image6{
+        background-image: url(stuff/glry6.jpeg);
+       }
+       #image7{
+        background-image: url(stuff/glry7.jpeg);
+       }
+       #image8{
+        background-image: url(stuff/glry8.jpeg);
+       }
+       #image9{
+        background-image: url(stuff/glry9.jpeg);
+       }
+       #image10{
+        background-image: url(stuff/glry10.jpeg);
+       }
+       #image11{
+        background-image: url(stuff/glry11.jpeg);
+       }
+       #image12{
+        background-image: url(stuff/glry12.jpeg);
+       }
+       #image13{
+        background-image: url(stuff/glry13.jpeg);
+       }
+       #image14{
+        background-image: url(stuff/glry14.jpeg);
+       }
+       #image15{
+        background-image: url(stuff/glry15.jpeg);
+       }
+       #image16{
+        background-image: url(stuff/glry16.jpeg);
+       }
+       #image17{
+        background-image: url(stuff/glry17.jpeg);
+       }
+       #image18{
+        background-image: url(stuff/glry18.jpeg);
+       }
+       #image19{
+        background-image: url(stuff/glry19.jpeg);
+       }
+       #image20{
+        background-image: url(stuff/glry20.jpeg);
+       }
+       #blank1,#blank2,#blank3,#blank4,#blank5{
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: scale(200%);
+       }
+       .images:hover{
+        position:relative;
+        transform:scale(400%);
+        transition:0.5s ease;
+        border:1px solid rgb(244, 126, 0);
+        z-index: 99;
+       }
+     .end .last-image{
+        position:absolute;
+        overflow: hidden;
+        height:200px;
+        width:150px;
+        top:20%;
+        left:80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        border:3px solid #563f7f;
+     }  
+     .end  #last_image{
+        height:200px;
+        width:150px;
+        border-radius: 20px;
+        outline: none;
+        cursor: pointer;
+        transition:0.3s ease;
+     }
+     .end  #last_image:hover{
+       transform: scale(115%);
+       transition:0.5s ease;
+     }
+     .end #dudu{
+        position: absolute;
+        bottom:20px;
+        width:110px;
+        left:70px;
+        border-radius: 10%;
+        transform: rotateY(180deg);
+     }
+     .shayari-container p{
+         justify-content: right;
+         font-size: 11.5px;
+         font-weight: 600;
+         text-align: justify;
+         width:80%;
+         border: 2px solid #563f7f;
+         border-radius: 10px;
+         padding:8px;
+         font-family:Verdana, Geneva, Tahoma, sans-serif;
+     }
+     #shyari1{
+        position: relative;
+        top:-25px;
+        left:10px;
+     }
+     #shyari2{
+        position: relative;
+        top:-20px;
+        right:-50px;
+     }
+     #shyari3{
+        position: relative;
+        top:-15px;
+        left:10px;
+     }
+     #shyari4{
+        position: relative;
+        top:-9px;
+        right:-50px;
+     }
+      
+       .front,.page,.page2,.page3{
+        /* display: none; */
+       }
+    </style>
+</head>
+<body class="flex">
+    
+    <div class="book-container" >
+        <div class="cover-page front flex" onclick="rotateDiv(this)">
+           <div class="text-container">
+            <div class="profile_image"></div>
+            <span id="text1" class="span1">Wish You</span>
+            <span id="text2" class="span2">A Very Happy</span>
+            <span id="text3" class="span3">Birhday</span>
+            <span id="text4" class="span4">Doll</span>
+            <span id="text5" class="span5">💖</span>
+            <div class="cake"></div>
+            <div class="babu"></div>
+           </div>
+        </div> 
+            <div class="pages page1 flex" >
+                <div class="shayari-container" id="shyari1">
+                    <p>Ab ham na tumhe khona chaahate hain,
+                        ab na tumhare yaadon mein rona chaahaten hain,
+                        bas tumhaara saath mile hame har pal,
+                        ab bas itni si baat tumase kehana chaahate hain.
+                    </p>
+                </div>
+                <div class="shayari-container" id="shyari2">
+                    <p>Khudaase bas aapakee khushi maangaten hain,
+                        duaon mein aapakee haseen maangaten hain,
+                        sochaten hain aapase kya maange,
+                        chalo aapase umr bhar ki mohabbat maangten hain.
+                    </p>
+                </div>
+                <div class="shayari-container" id="shyari3">
+                    <p>Paas aa zara dil ki baat bataoon tujhako,
+                        kaise dhadakata hai dil ki aavaaz sunaoon tujhako,
+                        aakar dekh le dil par naam likha hai tera,
+                        to kahe to dil cheer ke dikhaoon tujhako.
+                    </p>
+                </div>
+                <div class="shayari-container" id="shyari4">
+                    <p>Aaj mujhe ye batane ki ijaazat de do,
+                        aaj mujhe ye shaam sajaane ki ijaazat de do,
+                        apane ishq me mujhe qaid kar lo,
+                        aaj jaan tum par lootaane ki ijaazat de do.
+                    </p>
+                </div>
+                <i class="fa-solid fa-arrow-right arrow1"></i>
+            </div>   
+            <div class="pages page2 flex " > 
+                <span class="page_header">Best of U 🤞</span>
+                <div class="photo-container">
+                    <div class="photo flex">
+                        <img src="stuff/self1.jpeg" alt="Image" id="img1">
+                        <div class="footer"></div>
+                    </div>
+                    <div class="photo flex">
+                        <img src="stuff/self2.jpeg" alt="Image" id="img2">
+                        <div class="footer"></div>
+                    </div>
+                </div>
+                <div class="photo-container">
+                    <div class="photo flex">
+                        <img src="stuff/self3.jpeg" alt="Image" id="img3">
+                        <div class="footer"></div>
+                    </div>
+                    <div class="photo flex">
+                        <img src="stuff/self4.jpeg" alt="Image" id="img4">
+                        <div class="footer"></div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-right arrow2"></i>
+            </div>
+            <div class="pages page3 flex" >
+                <span class="page_header2">Our Memories ❤</span>
+                <div class="memory-container flex">
+                    <div class="images" id="blank1">🙂</div>
+                    <div class="images" id="image1"></div>
+                    <div class="images" id="image2"></div>
+                    <div class="images" id="image3"></div>
+                    <div class="images" id="image4"></div>
+                </div>
+                <div class="memory-container flex">
+                    <div class="images" id="blank2">😃</div>
+                    <div class="images" id="image5"></div>
+                    <div class="images" id="image6"></div>
+                    <div class="images" id="image7"></div>
+                    <div class="images" id="image8"></div>
+                </div>
+                <div class="memory-container flex">
+                    <div class="images" id="blank3">🤗</div>
+                    <div class="images" id="image9"></div>
+                    <div class="images" id="image10"></div>
+                    <div class="images" id="image11"></div>
+                    <div class="images" id="image12"></div>
+                </div>
+                <div class="memory-container flex">
+                    <div class="images" id="blank4">🥰</div>
+                    <div class="images" id="image13"></div>
+                    <div class="images" id="image14"></div>
+                    <div class="images" id="image15"></div>
+                    <div class="images" id="image16"></div>
+                </div>
+                <div class="memory-container flex">
+                    <div class="images" id="blank5">😍</div>
+                    <div class="images" id="image17"></div>
+                    <div class="images" id="image18"></div>
+                    <div class="images" id="image19"></div>
+                    <div class="images" id="image20"></div>
+                </div>
+                <i class="fa-solid fa-arrow-right arrow3"></i>
+            </div>
+
+        <div class="cover-page end flex">
+            <div class="text-container">
+                 <div class="last-image">
+                    <img src="stuff/glry7.jpeg" alt="My_fav" id="last_image">
+                 </div>
+                <img src="stuff/dudu_image.jpeg" alt="us" id="dudu">
+            </div>
+        </div>
+    </div>
+    <script>
+        function rotateDiv(div) {
+            const isRotated = div.classList.contains('rotated');
+    
+            if (isRotated) {
+                div.style.transformOrigin = "";
+                div.style.transform = "";
+                div.style.zIndex = "99";
+                document.querySelector('.book-container').style.transform = "translateX(0%) scale(80%)"; // Reset translateX
+                document.querySelector('.span1').style.display = "flex";
+                document.querySelector('.span2').style.display = "flex";
+                document.querySelector('.span3').style.display = "flex";
+                document.querySelector('.span4').style.display = "flex";
+                document.querySelector('.span5').style.display = "flex";
+                document.querySelector('.cake').style.display = "flex";
+                document.querySelector('.babu').style.display = "none";
+                document.querySelector('.profile_image').style.display = "none";
+                div.classList.remove('rotated');
+            } else {
+                div.style.transform = "rotateY(-180deg)";
+                div.style.zIndex = "0";
+                document.querySelector('.book-container').style.transform = "translateX(50%) scale(100%)"; // Set translateX to 50%
+                document.querySelector('.span1').style.display = "none";
+                document.querySelector('.span2').style.display = "none";
+                document.querySelector('.span3').style.display = "none";
+                document.querySelector('.profile_image').style.display = "flex";
+                document.querySelector('.span4').style.display = "none"; // Apply rotateY(180deg) to span4
+                document.querySelector('.span5').style.display = "none";
+                document.querySelector('.cake').style.display = "none";
+                document.querySelector('.babu').style.display = "flex";
+                div.classList.add('rotated');
+            }
+        }
+    </script>
+    
+    
+    <script>
+        function rotatePage(page) {
+            const isRotated = page.classList.contains('rotated');
+    
+            if (isRotated) {
+                page.style.transformOrigin = "";
+                page.style.transform = "";
+                page.style.zIndex = "";
+                page.classList.remove('rotated');
+            } 
+            else {
+                page.style.transform = "rotateY(-180deg)";
+                page.style.zIndex = "3";
+                page.classList.add('rotated');
+            }
+        }
+    
+        const arrow1 = document.querySelector('.arrow1');
+        const arrow2 = document.querySelector('.arrow2');
+        const arrow3 = document.querySelector('.arrow3');
+    
+        const page1 = document.querySelector('.page1');
+        const page2 = document.querySelector('.page2');
+        const page3 = document.querySelector('.page3');
+    
+        arrow1.addEventListener('click', () => rotatePage(page1));
+        arrow2.addEventListener('click', () => rotatePage(page2));
+        arrow3.addEventListener('click', () => rotatePage(page3));   
+    
+    </script>
+    
+ 
+
+    
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <section
+      class="w-full flex flex-col p-4 items-center justify-between border-2"
+    >
+      <h2 class="text-center font-bold text-[#333] text-[22px]">
+        Create Task !!
+      </h2>
+      <form
+        action="http://localhost:3000/create"
+        method="post"
+        class="mt-[20px] w-[50%] rounded-[9px] bg-white shadow-lg overflow-hidden p-4 flex flex-col gap-[20px]"
+      >
+        <input
+          class="border-[2px] border-zinc-400 px-[8px] outline-none rounded-[4px]"
+          type="text"
+          placeholder="Task Title"
+          name="title"
+          required
+        />
+        <textarea
+          class="border-[2px] border-zinc-400 px-[8px] outline-none rounded-[4px] h-[150px] resize-none"
+          placeholder="Description"
+          name="description"
+          required
+        ></textarea>
+        <button
+          type="submit"
+          title="create file"
+          class="bg-blue-500 text-white font-semibold py-[4px] rounded-[4px] text-[14px] select-none"
+        >
+          Create Task
+        </button>
+      </form>
+
+      <div class="mt-5 w-full">
+        <h3
+          class="font-bold text-[#333] text-[16px] border-b-2 border-purple-600 w-max px-1"
+        >
+          <%= files.length%> Task's Created
+        </h3>
+        <div class="border-2 px-[50x] flex gap-[10px] flex-wrap mt-[10px]">
+          <% files.forEach((elem,index)=>{ %>
+
+          <div
+            class="h-max w-[300px] rounded-[7px] p-[5px] bg-white shadow-xl border-green-500"
+          >
+            <p class="text-[13px] font-bold text-center"><%= elem %></p>
+            <p
+              class="text-[12px] h-[80px] overflow-auto cursor-pointer blur-[10px]"
+              onmouseover="fetchData('<%= elem %>', '<%= index %>')"
+              id="<%= index %>"
+            >
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut quos,
+              inventore placeat iure voluptate eaque dolor autem magni quasi
+              odit molestiae amet alias facilis blanditiis non omnis esse ut
+              fuga.
+            </p>
+            <div class="flex gap-[10px] mt-[8px] pb-[5px]">
+              <a
+                title="create file"
+                class="w-full bg-yellow-500 text-white font-semibold py-[4px] rounded-[4px] text-[11px] select-none text-center"
+                href="/edit/<%= elem %>"
+              >
+                Edit
+              </a>
+              <a
+                title="create file"
+                class="w-full bg-red-600 text-white font-semibold py-[4px] rounded-[4px] text-[11px] select-none text-center"
+                href="/delete/<%= elem %>"
+              >
+                Delete
+              </a>
+            </div>
+          </div>
+          <% })%>
+        </div>
+      </div>
+    </section>
+  </body>
+  <script>
+    const fetchData = async (filename, index) => {
+      try {
+        const url = `http://localhost:3000/view/${filename}`;
+        const response = await fetch(url);
+        const data = await response.json();
+        const text = JSON.stringify(data.data, null, 2);
+        const element = document.getElementById(index);
+        element.textContent = text;
+        element.style.filter = "blur(0px)";
+        return text;
+      } catch (err) {
+        console.log("Failed to fetch Data !!", err);
+      }
+    };
+  </script>
+</html>

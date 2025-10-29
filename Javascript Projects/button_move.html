@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .container{
+            height: 300px;
+            width: 300px;
+            border:3px solid white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color:white;
+            font-size: 20px;
+        }
+        .buttonDiv{
+            margin-top: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            width:300px;
+        }
+        button{
+            padding:10px;
+            color:black;
+            font-size: 15px;
+            font-weight: 700;
+            cursor:pointer;
+            border-radius: 10px;
+            margin-right: 20px;
+            transition: 0.5s ease;
+        }
+        button:active{
+            transform: scale(95%);
+            
+        }
+        
+     </style>
+</head>
+<body>
+    <div class="container">Chutiya Hai Kya?</div>
+    <div class="buttonDiv">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+        
+</body>
+<script>
+const noButton = document.querySelector('#no');
+const yesButton = document.querySelector('#yes');
+const container = document.querySelector(".container");
+
+function mouseOver (){
+    noButton.style.position = "absolute";
+    let left = Math.floor(Math.random()*1100+20);
+    let top =  Math.floor(Math.random()*600+20);
+    noButton.style.left = `${left}px`;
+    noButton.style.top = `${top}px`;
+    noButton.style.transform ="translate(-50%,-50%)"
+}
+
+noButton.addEventListener('mouseover', mouseOver)
+
+yesButton.addEventListener('click',function(){
+    container.textContent =" Lga hi tha !!";
+    container.style.borderColor ="green";
+    noButton.remove();
+    noButton.removeEventListener('mouseover',mouseOver);
+
+})
+
+
+</script>
+</html>

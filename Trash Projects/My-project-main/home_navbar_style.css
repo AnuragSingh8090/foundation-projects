@@ -1,0 +1,114 @@
+body
+{
+    margin:0px;
+    padding:0px;
+    width:100%;
+    background-color: rgb(254, 255, 251);
+}
+
+/* This is section container code */
+.section_container
+{
+    /* background-color:rgb(148, 143, 143); */
+    
+    background-color: #93be7d;
+    /* border-radius:8px; */
+    margin:10px;
+    /* border:2px solid rgb(254, 203, 64); */
+}
+.navbar
+{
+    /* background-color:rgb(148, 143, 143); */
+    background-color: #040d04;
+    /* height:70px; */
+    /* margin-right: 8px;
+    margin-left:0px;
+    margin-top:0px; */
+    border:none;
+    border:none;
+    margin:0px;
+    border-radius:0px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    
+}
+
+.nav_buttons_parent, .Login_section_parent
+{
+   display:flex;
+   text-align: center;
+   display: flex;
+   flex-wrap: wrap;
+   overflow: hidden;  
+   border-radius:8px;
+}
+.language_selection_container
+{
+    padding:10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.language_selection_text
+{
+    color:white;
+}
+
+.nav_buttons
+{
+    padding:20px;
+    /* border-radius: 10px; */
+    font-family:sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    height:100%;
+    border:none;
+    background-color: transparent;
+    color:white;
+    transition:50ms;
+    margin-left:10px;
+}
+
+
+.nav_buttons:hover
+{
+    background-color: #076e91;
+    border-radius:9px;
+    transform:scale(110%);
+}
+
+/* This is local button property */
+
+.local_buttons
+{
+    padding:10px;
+    border-radius: 9px;
+    font-family:sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    height:100%;
+    border:none;
+    background-color:rgb(80, 78, 76);
+    color:white;
+    transition:50ms;
+}
+
+.local_buttons:hover
+{
+    background-color: rgb(80, 78, 76);
+    border-radius:9px;
+    cursor:pointer;
+    transform:scale(110%);
+}
+
+#Logo{
+height:50px;
+margin-left:20px; 
+margin-top:5px
+}
+.disabled:hover
+{
+   cursor:not-allowed;  
+   opacity: 50%; 
+}

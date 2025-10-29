@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="Index.css" />
+  </head>
+  <body class="flex">
+    <div class="gameContainer flex">
+      <div class="gameScore flex">
+        <div class="scoreBox">
+          <span class="optionName">Hit</span>
+          <span id="hit">X</span>
+        </div>
+        <div class="scoreBox">
+          <span class="optionName">Score</span>
+          <span id="score">0</span>
+        </div>
+        <div class="scoreBox">
+          <span class="optionName">Timer</span>
+          <span id="timer">30</span>
+        </div>
+      </div>
+      <div class="bubbleContainer">
+        <div class="bubbles"></div>
+        <div class="scoreCard">
+          <h2>Time Up !!</h2>
+          <div>Your Score is <span id="result"></span></div>
+          <h3 class="displayText"></h3>
+        </div>
+      </div>
+      <div class="buttonConrtainer">
+        <button id="startBtn">Start</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+    </div>
+  </body>
+  <script src="Index.js"></script>
+</html>

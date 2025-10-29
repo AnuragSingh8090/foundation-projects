@@ -1,0 +1,466 @@
+html {
+    overflow-x: hidden;
+}
+
+::-webkit-scrollbar{
+    display: none;
+}
+
+*{
+    -webkit-tap-highlight-color: transparent;
+}
+.body {
+    background-color: #ffffff;
+    margin: 0vw;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    position: relative;
+    margin-bottom: 15vw;
+}
+
+#gaps {
+    margin-top: 8vw;
+    padding-left: 3.5vw;
+    padding-right: 3.5vw;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    font-size: 5vw;
+    font-weight: bold;
+    align-items: center;
+    height: 12vw;
+    width: 100vw;
+    position: fixed;
+    z-index: 1000;
+    background-color: #ffffff;
+    border:1px solid green;
+}
+
+
+/*300, 550*/
+
+#h_r {
+    display: flex;
+    flex-direction: row;
+    vertical-align: middle;
+}
+
+#h_r div {
+    padding-left: 2vw;
+    padding-top: 0.5vw;
+}
+
+#Ur {
+    color: #c863b9;
+}
+
+#play_b {
+    width: 6.5vw;
+    padding-right: 2vw;
+}
+
+.secOne {
+    background: linear-gradient(180deg, #ffdde9, #ffffff);
+    font-weight: bold;
+    width: fit-content;
+    font-size: 4.5vw;
+    padding-left: 3vw;
+    padding-right: 3vw;
+    margin-bottom: 6vw;
+    margin-top: 12vw;
+    width: 100vw;
+}
+
+#l_secOne {
+    padding-left: 1vw;
+}
+
+.error{
+    font-size: 3vw;
+    text-align: left;
+    color: #ff5757;
+    font-weight: 500;
+    margin-top: 2vw;
+}
+
+.src {
+    overflow-y: scroll;
+    height: 100vh;
+    padding-top: 12vw;
+    padding-bottom: 15vw;
+}
+
+#r_secOne {
+    padding-top: 3.5vw;
+}
+
+#LP {
+    color: #4565f7;
+}
+
+button#JOW {
+    border: none;
+    font-size: 3.5vw;
+    font-weight: bold;
+    background: linear-gradient(90deg, #006dff, #41bbff);
+    color: #ffffff;
+    border-radius: 1vw;
+    width: 39vw;
+    height: 8vw;
+    display: flex;
+    align-items: center;
+}
+
+
+
+img#N {
+    padding-left: 3.5vw;
+    width: 8vw;
+    height: 8vw;
+    
+}
+
+img#cb1 {
+    width: 10vw;
+    height: 10vw;
+    padding-right: 3vw;
+    
+}
+
+img#home_b {
+    width: 46vw;
+    height: 46vw;
+/* border:4px solid red; */
+}
+
+
+.f {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: 15vw;
+    border-top: 0.5pt solid hsla(0, 0%, 83%, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    flex-direction: row;
+    z-index: 1000;
+    border:1px solid green;
+}
+
+img.m {
+    margin-top: 3vw;
+    height: 7vw;
+    width: 7vw;
+}
+
+.fc {
+    display: flex;
+    flex-direction: column;
+    width: 20vw;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 2.5vw;
+    
+}
+
+.fc span {
+    font-size: 2.5vw;
+}
+
+.loader {
+    display: flex;
+    position: fixed;
+    top: calc(50% - 27px);
+    align-items: center;
+    z-index:2;
+}
+
+.bar {
+    width: 13px;
+    height: 20px;
+    margin: 0 4px;
+    background-color: #006dff;
+}
+
+.bar:nth-child(odd) {
+    animation: barAnimation 0.4s infinite ease-in-out alternate;
+}
+
+.bar:nth-child(even) {
+    animation: barAnimationAlternate 0.4s infinite ease-in-out alternate;
+}
+
+@keyframes barAnimation {
+    0% {
+        transform: scaleY(2);
+    }
+
+    100% {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes barAnimationAlternate {
+    0% {
+        transform: scaleY(1);
+    }
+
+    100% {
+        transform: scaleY(2);
+    }
+}
+
+#buttonLoader {
+    display: flex;
+    align-items: center;
+}
+
+#buttonLoader div {
+    width: 5px;
+    height: 7px;
+    margin: 0 4px;
+    background-color: white;
+}
+
+
+/* from here inner css starts */
+#mainBodyContent{
+    background: linear-gradient(125deg, rgb(85, 72, 195) 0%, rgb(13, 39, 128) 100%) 0px 0px / 836.652px 256px;
+    margin-top: 12vw;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    /* padding: 2vw 2vw; */
+    gap:8px;
+}
+#name{
+    /* border:1px solid white; */
+    line-height: 8vw;
+    margin-left: 1.6vw;
+    margin-top: 2vw;
+    margin-bottom: 1vw;
+    padding: 2vw 2vw;
+
+}
+#name .userNameSection{
+    color: white;
+    font-weight: 600;
+    font-size: 4.2vw;
+}
+#name .userNameSecti        on span{
+    font-weight: 650;
+}
+#name .userSubClass{
+    color:white;
+    font-weight: 600;
+    font-size: 3.9vw;
+}
+#internship{
+    background-color: white;
+    border-top-left-radius: 13px;
+    border-top-right-radius: 13px;
+    padding-top: 3vw;
+    padding-left: 3.3vw;
+    padding-right: 3.3vw;
+}
+.textAndCheckSection{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 13px 0px;
+
+}
+.textAndCheckSection .heading{
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/*START =>> this is complete Dropdown filed CSS code*/
+.dropDownDivContainer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+  }
+.inputDiv{
+    color:black;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 5px;
+    background-color: #F2F7FF;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .inputDiv img{
+    position: absolute;
+    height: 8px;
+    right: 9px;
+    top:50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+  }
+  .dropDownContainer{
+    list-style: none;
+    display: flex;
+    justify-content: left;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    background-color: white;
+    gap: 3.5vw;
+    height: 42vw;
+    width: 100%;
+    overflow: scroll;
+    position: absolute;
+    top:12vw;
+    z-index: 999;
+    display: none;
+  }
+  .dropDownContainer label{
+     width: 100%;
+     cursor: pointer;
+  }
+  .dropDownContainer li{
+    color: black;
+    font-size: 3.8vw;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap:1vw;
+  }
+
+/*END =>> this is complete Dropdown filed CSS code*/
+
+
+/*START =>>(2) this is complete Dropdown filed CSS code*/
+.dropDownDivContainer1{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+  }
+.inputDiv1{
+    color:black;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 5px;
+    background-color: #F2F7FF;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .inputDiv1 img{
+    position: absolute;
+    height: 8px;
+    right: 9px;
+    top:50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+  }
+  .dropDownContainer1{
+    list-style: none;
+    display: flex;
+    justify-content: left;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    background-color: white;
+    gap: 3.5vw;
+    height: 42vw;
+    width: 100%;
+    overflow: scroll;
+    position: absolute;
+    top:12vw;
+    z-index: 999;
+    display: none;
+  }
+  .dropDownContainer1 label{
+     width: 100%;
+     cursor: pointer;
+  }
+  .dropDownContainer1 li{
+    color: black;
+    font-size: 3.8vw;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap:1vw;
+  }
+
+/*END =>>(2) this is complete Dropdown filed CSS code*/
+
+.uploadFilesSection{
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.btnContainer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    width: 100%;
+    /* width: 95vw; */
+  }
+  .btnContainer button{
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: white; 
+    background-color: #A9CBFA;
+    border-radius: 5px;
+    width: 100%;
+    outline: none;
+    border: none;
+    padding: 2.7vw 0vw;   
+    cursor: pointer;
+  }
+  .btnContainer #uploadFiles{
+    background-color: #2B3663;
+  }
+  .textAreaSection{
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 15px;
+    margin-bottom: 3vw;
+
+}
+.textAreaSection textarea{
+   border: 2px solid black;
+   border-radius: 8px;
+   height: 44vw;
+   font-size: 0.8rem;
+   padding: 5px;
+
+   outline: none;
+   resize: none;
+}
+.textAreaSection textarea::placeholder{
+   color:#A9CBFA ;
+   font-size: 0.7rem;
+ }
+
+.btnContainer #Submit{
+    position: fixed;
+    width: 95vw;
+    bottom: 18vw;
+    z-index: 9999;
+}

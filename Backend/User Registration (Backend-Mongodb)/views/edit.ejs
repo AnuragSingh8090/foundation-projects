@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <section class="w-full flex flex-col p-4 items-center justify-between">
+      <h2 class="text-center font-bold text-[#333] text-[22px]">
+        Edit User !!
+      </h2>
+      <form
+        action="http://localhost:3000/edit/<%= user._id%>"
+        method="put"
+        class="mt-[20px] w-[25%] rounded-[9px] bg-white shadow-lg overflow-hidden p-4 flex flex-col gap-[20px]"
+      >
+        <input
+          class="border-[2px] border-zinc-400 px-[8px] outline-none rounded-[4px]"
+          type="text"
+          placeholder="Username"
+          value="<%= user.username%>"
+          name="username"
+          required
+        />
+        <input
+          class="border-[2px] border-zinc-400 px-[8px] outline-none rounded-[4px]"
+          type="email"
+          placeholder="Email"
+          value="<%= user.email%>"
+          name="email"
+          required
+        />
+        <input
+          class="border-[2px] border-zinc-400 px-[8px] outline-none rounded-[4px]"
+          type="number"
+          placeholder="Age"
+          value="<%= user.age%>"
+          name="age"
+          required
+        />
+        <div>
+          <input
+            class="border-[2px] border-zinc-400 px-[8px] outline-none rounded-[4px]"
+            type="radio"
+            value="Male"
+            name="gender"
+            id="male"
+            required
+            <%= user.gender === 'Male' ? 'checked' : '' %>
+
+          />
+          <label for="male">Male</label>
+        </div>
+        <div>
+          <input
+            class="border-[2px] border-zinc-400 px-[8px] outline-none rounded-[4px]"
+            type="radio"
+            value="Female"
+            name="gender"
+            id="female"
+            required
+            <%= user.gender === 'Female' ? 'checked' : '' %>
+          />
+          <label for="female">Female</label>
+        </div>
+        <select
+          name="authority"
+          id="authority"
+          class="border-[2px] border-zinc-400 px-[8px] outline-none rounded-[4px]"
+          required
+          value="User"
+        >
+          <option value="Admin" <%= user.authority === 'Admin' ? 'selected' : '' %> >Admin</option>
+          <option value="User" <%= user.authority === 'User' ? 'selected' : '' %>>User</option>
+        </select>
+        <input
+          class="border-[2px] border-zinc-400 px-[8px] outline-none rounded-[4px]"
+          type="text"
+          name="profile"
+          value="<%= user.profile%>"
+          placeholder="Profile URL"
+        />
+
+        <button
+          type="submit"
+          title="create file"
+          class="bg-yellow-500 text-white font-semibold py-[4px] rounded-[4px] text-[14px] select-none"
+        >
+          Update
+        </button>
+      </form>
+
+      <a
+        href="/users"
+        class="bg-purple-600 text-white font-semibold py-[4px] px-[10px] rounded-[4px] mt-[20px] text-[14px] select-none"
+      >
+        View All users
+      </a>
+    </section>
+  </body>
+</html>

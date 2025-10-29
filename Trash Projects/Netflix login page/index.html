@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+    body{
+       background-image:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url(https://assets.nflxext.com/ffe/siteui/vlv3/6c884f48-f7d8-4a59-9d25-b7c138813aee/ed2b002b-c6c5-459c-9c97-753f50e8286b/IN-en-20230807-popsignuptwoweeks-perspective_alpha_website_medium.jpg);
+       margin:0;
+       height:100%;
+       width:100%;
+       font-family: 'Roboto', sans-serif;
+    }
+ 
+    header a img{
+        height: 50px;
+        margin-left: 26px;
+    }
+    .parent_login{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .child_login:hover{
+        border-radius: 100px;
+       transform:scale(0%);
+       transition:3s ease-out;
+       pointer-events: fill;
+       cursor: not-allowed;
+    }
+    .child_login{
+        /* border: 1px solid red; */
+        background-color: rgba(0,0,0,.75);
+        border-radius: 4px;
+    }
+    .login{
+        margin: 60px;
+    }
+    .login h1{
+        color: white;
+        font-size: 2em;
+        margin: .67em 0;
+    }
+    #email, #password{
+        padding: 13px;
+        outline: none;
+        border-radius: 4px;
+        width: 300px;
+        margin-bottom: 20px;
+        background: rgb(83, 82, 82);
+        color:white;
+        font-size:15px;
+        font-weight: 300;
+        border:none;
+        height:25px;
+    }
+    #email:hover{
+        border-bottom:3px solid rgb(201, 109, 4);
+        transition: 0s ease-in-out;
+    }
+    #password:hover{
+        border-bottom:3px solid rgb(201, 109, 4);
+        transition: 0s ease-in-out;
+    }
+    #email::placeholder{
+    color: rgb(207, 199, 199);
+    font-size: 16px;
+    position:relative;
+    }
+ 
+#password::placeholder{
+    color: rgb(207, 199, 199);
+    font-size: 16px;
+}
+    .btn{
+        padding: 15px;
+        width: 328px;
+        background: #e50914;
+        font-size: 16px;
+        color:white;
+        border: none;
+        border-radius: 4px;
+        font-weight: bold;
+        margin: 24px 0 12px;
+        transition:1s ease-out;
+    }
+
+
+.sign_up{
+    margin-top: 60px;
+    color: rgb(119, 117, 117);
+}
+#check{
+    font-size: 16px;
+}
+#signup{
+    color: white;
+    text-decoration: none;
+}
+#signup:hover{
+   text-decoration: underline; 
+}
+.rem2{
+    display:flex;
+    position:absolute;
+    width: 325px;
+}
+.remember{
+    position:relative;
+    width:50%;
+}
+.need{
+    position:relative;
+    width:50%;
+    text-align: right;
+    
+}
+
+    </style>
+</head>
+<body>
+<header>
+    <h1><a href="#index.html"><img src="https://www.freepnglogos.com/uploads/red-netflix-logo-text-png-3.png" alt="Netflix"></a></h1>
+    <div class="parent_login">
+        <div class="child_login">
+            <div class="login">
+              <div>
+                <h1>Sign In</h1>
+            </div>
+            <div>
+                <input type="text" placeholder="Email or phone number" id="email" required>
+            </div>
+            <div>
+                <input type="password" placeholder="Password" id="password" required>
+            </div>
+            <div>
+                <button type="submit" class="btn">Sign In</button>
+            </div>
+               <div class="rem2">
+                  <div class="remember">
+                    <input type="checkbox" id="check"><span style="color:rgb(119, 117, 117)">Remember me</span>
+                  </div>
+                  <div class="need">    
+                    <a href="#"style="color:rgb(107, 105, 105); text-decoration:none">Need help?</a>
+                  </div>
+                </div>
+                <div class="sign_up">
+                    <span>New to Netflix?</span>
+                    <a href="#signup" id="signup">Sign up Now.</a>
+                    <p>This page is protected by Google reCAPTCHA to <br>ensure you're not a bot <a href="#">Learn More</a></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</header>
+    
+
+</body>
+</html>

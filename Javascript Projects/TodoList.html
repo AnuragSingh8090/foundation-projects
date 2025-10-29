@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+      body{
+        height: 100vh;
+        width:100vw;
+        background-color: rgb(49, 43, 43);
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+      .flex{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .container{
+        /* border:5px solid rgb(92, 35, 224); */
+        border-radius: 10px;
+        height: auto;
+        width: 500px;
+        padding:10px;
+        box-shadow: 0px 1px 2px 0px rgba(0,255,255,0.7),
+            1px 2px 4px 0px rgba(0,255,255,0.7),
+            2px 4px 8px 0px rgba(0,255,255,0.7),
+            2px 4px 16px 0px rgba(0,255,255,0.7);
+        animation:  0.1s linear 5;
+         }
+      @keyframes shake {
+        0%{
+            transform: translateX(0%);
+            box-shadow: 0px 1px 2px 0px rgba(255, 0, 0, 0.7),
+            1px 2px 4px 0px rgba(255, 0, 0, 0.7),
+            2px 4px 8px 0px rgba(255, 0, 0, 0.7),
+            2px 4px 16px 0px rgba(255, 0, 0, 0.7);
+        }
+        25%{
+            transform: translateX(-4px);
+            transform: translateX(0%);
+            box-shadow: 0px 1px 2px 0px rgba(255, 0, 0, 0.7),
+            1px 2px 4px 0px rgba(255, 0, 0, 0.7),
+            2px 4px 8px 0px rgba(255, 0, 0, 0.7),
+            2px 4px 16px 0px rgba(255, 0, 0, 0.7);
+        }
+        50%{
+            transform: translateX(0%);
+            transform: translateX(0%);
+            box-shadow: 0px 1px 2px 0px rgba(255, 0, 0, 0.7),
+            1px 2px 4px 0px rgba(255, 0, 0, 0.7),
+            2px 4px 8px 0px rgba(255, 0, 0, 0.7),
+            2px 4px 16px 0px rgba(255, 0, 0, 0.7);
+        }
+        75%{
+            transform: translateX(4px);
+            
+        }
+        100%{
+            transform: translateX(0%);
+            transform: translateX(0%);
+            box-shadow: 0px 1px 2px 0px rgba(255, 0, 0, 0.7),
+            1px 2px 4px 0px rgba(255, 0, 0, 0.7),
+            2px 4px 8px 0px rgba(255, 0, 0, 0.7),
+            2px 4px 16px 0px rgba(255, 0, 0, 0.7);
+        }
+      }
+      .header{
+        height: auto;
+        /* background-color: rgb(214, 79, 79); */
+        border-radius: 10px;
+        padding:10px;
+        justify-content: space-evenly;
+        box-shadow: 0px 1px 9px 2px rgba(0,255,255,0.7);
+        
+      }
+      #input{
+        font-size: 21px;
+        border-radius: 10px;
+        padding:5px;
+        width:75%;
+        outline: none;
+        border: none;
+        background-color: transparent;
+        color: white;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      }
+    #submit{
+        border-radius: 10px;
+        font-size: 20px;
+        padding: 5px;
+        background-color: rgb(116, 255, 3);
+        border:none;
+        cursor: pointer;
+        outline: none;
+        font-weight: 700;
+        user-select: none;
+    }
+    #submit:active{
+       transform: scale(95%);
+    }
+    .content{
+        /* height: 400px; */
+        /* background-color: white; */
+        border-radius: 10px;
+        margin-top: 10px;
+        padding:10px;
+        overflow-y: auto;
+
+    }
+    .data:hover{
+        background-color: rgb(42, 32, 32);
+    }
+    .data{
+        /* border:2px solid black; */
+        position: relative;
+        min-height: 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        padding:4px;
+        padding-right: 20px;
+        /* height: 50px; */
+        color:rgb(255, 255, 255);
+        margin:5px;
+        font-size: 22px;
+        user-select: none;
+        transition: 1s ease;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        animation: move 1s ease 1 forwards;
+        box-shadow: 0px 0px 7px 2px rgba(177, 24, 253, 0.7);
+           
+            
+    }
+    @keyframes move {
+        0%{
+            transform: translateX(-100%);
+            opacity: 0%;
+        }
+        100%{
+            transform: translateX(0%);
+            opacity: 100;
+        }
+        
+    }
+    @keyframes remove {
+        100%{
+            transform: translateX(-110%);
+        }
+        
+    }
+    
+    .content i{
+        position: absolute;
+        right: 5px;
+        top:50%;
+        transform: translateY(-50%);
+        z-index: 2;
+        font-size: 20px;
+        color:white;
+
+    }
+
+    </style>
+</head>
+<body class="flex">
+    <div class="container ">
+        <div class="header flex">
+            <input type="text" placeholder="Enter your To-Do" id="input">
+            <button type="submit" id="submit">Add</button>
+        </div>
+        <div class="content"></div>
+    </div>
+</body>
+<script>
+        let input = document.getElementById("input"); 
+        let btn = document.getElementById("submit");
+        let container = document.querySelector(".content");
+        var array = [];
+        var duplicateItem;
+          
+    function createToDo(){
+            let data = document.createElement("div");
+            let cross = document.createElement("i");
+            cross.classList.add("fa-solid" ,"fa-circle-xmark");
+            data.className = "data";
+            data.textContent = input.value;
+            container.appendChild(data);
+            data.appendChild(cross);
+            data.addEventListener('click',function(dets){
+                data.style.backgroundColor ="#11b211";
+                data.style.color ="white";
+                if(dets.target == cross){
+                    array.splice(array.indexOf(data.textContent),1)
+                    data.style.animationName ="remove";
+                    setTimeout(function(){
+                     data.remove();
+                     },1000)
+
+                }
+           })
+           array.push(input.value);
+           input.placeholder="Enter your To-Do";
+    }
+    function errorShake(){
+          document.querySelector(".container").style.animationName ="shake";
+          setTimeout(function(){
+            document.querySelector(".container").style.animationName ="";
+          },1000)
+    }
+ 
+   function checkDuplicate(){
+    array.forEach(function(element,index,array){
+                 if(input.value == element){
+                    duplicateItem = true;
+                 }
+            })
+   }
+    btn.addEventListener('click',function(){
+        if(input.value==""){
+            errorShake();
+            input.placeholder="Please Enter Something !!";
+        }
+        else{
+            checkDuplicate();
+            if(duplicateItem == true){
+                errorShake();
+                input.placeholder="Duplicate Item Found !!";
+                duplicateItem = false;
+            }
+            else{
+                createToDo();
+                console.log(array);
+            }
+        }
+        input.value="";
+    })
+    
+   
+  
+</script>
+</html>

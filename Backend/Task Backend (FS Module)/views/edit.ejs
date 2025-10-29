@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <section
+      class="w-full flex flex-col p-4 items-center justify-between border-2"
+    >
+      <h2 class="text-center font-bold text-[#333] text-[22px]">
+        Edit Task !!
+      </h2>
+      <form
+        action="http://localhost:3000/edit/<%= title %>"
+        method="post"
+        class="mt-[20px] w-[50%] rounded-[9px] bg-white shadow-lg overflow-hidden p-4 flex flex-col gap-[20px]"
+      >
+        <input
+          class="border-[2px] border-zinc-400 px-[8px] outline-none rounded-[4px]"
+          type="text"
+          placeholder="Task Title"
+          name="title"
+          required
+          value="<%= title %>"
+        />
+        <textarea
+          class="border-[2px] border-zinc-400 px-[8px] outline-none rounded-[4px] h-[150px] resize-none"
+          placeholder="Description"
+          name="description"
+          required
+        >
+<%= files %></textarea
+        >
+        <button
+          type="submit"
+          title="create file"
+          class="bg-yellow-500 text-white font-semibold py-[4px] rounded-[4px] text-[14px] select-none"
+        >
+          Update Task
+        </button>
+      </form>
+    </section>
+  </body>
+</html>

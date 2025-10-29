@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body
+        {
+            height:100vh;
+            width:100%;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .container
+        {
+            border:5px solid black;
+            height:150px;
+            width:150px;
+            /* border-radius: 20px; */
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            filter:blur(3px) grayscale(100%);
+            /* filter:grayscale(100%); */
+            transition:0.8s ease-out;
+            background:url(dog.jpg);
+            background-size:cover;
+            background-position:center;
+            animation: transform 5s ease-in-out infinite ;
+        }
+        .container:hover
+        {
+            filter:none;
+            transition:0.8s ease-in;
+            cursor:pointer;
+           
+        }
+       
+        @keyframes transform {
+            0%{
+                 transform:scale(80%);
+                 transition:0.5s ease-out;
+                 filter:none;
+              }
+            20%{
+                 transform:scale(90%) ;
+                 transition:0.5s ease-out;
+                 filter:blur(3px);
+                 border-top-left-radius:20%;
+                 border-top-right-radius: 20%;
+              }
+            40%{
+                 transform:scale(100%) ;
+                 transition:0.5s ease-out;
+                 filter:none;
+                 border-top-left-radius:20%;
+                 border-top-right-radius: 20%;
+                 border-bottom-left-radius:20%;
+                 border-bottom-right-radius: 20%;
+              }  
+            60%{
+                 transform:scale(110%);
+                 transition:0.5s ease-out;
+                 filter:blur(3px);
+                 border-top-left-radius:20%;
+                 border-top-right-radius: 20%;
+            
+              }  
+            80%{
+                 transform:scale(120%) ;
+                 transition:0.5s ease-out;
+                 filter:none;
+                 border-top-left-radius:20%;
+                 border-top-right-radius: 20%;
+                 border-bottom-left-radius:20%;
+                 border-bottom-right-radius: 20%;
+              } 
+            100%{
+                 transform:scale(130%);
+                 transition:0.5s ease-out;
+                 filter:blur(3px);
+                 
+              }        
+        }
+        img
+        {
+          height:150px;
+          width:180px;
+        }
+        .parent
+        {
+          border: 18px solid black;
+          height: 100px;
+          width:100px;
+          margin-top: 50px;
+          border-radius: 100%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          border-top:18px solid rgb(237, 9, 203);
+          animation: rotate 0.8s ease-out infinite;
+
+        }
+        @keyframes rotate 
+        {
+          0%
+          {
+            transform:rotate(360deg);
+          } 
+        }
+        .child
+        {
+          /* border: 1px solid red; */
+          height: 100%;
+          width: 100%;
+          border-radius: 100%;
+          /* background-color: lightgreen; */
+        }
+        .shadow-container
+        {
+          /* border:1px solid black; */
+          height:180px;
+          width:180px; 
+          margin-top:30px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding:3px;
+          background-image:url(cartoondog.png);
+          background-size:cover;
+          /* background-repeat: no-repeat; */
+          background-position:center;
+          filter:drop-shadow(0 0 6px #333);
+        }
+        img
+        {
+          width:auto;
+          height:100;
+          filter:drop-shadow(0 0 4px #333);
+          background-color:transparent;
+          
+        }
+    </style>
+</head>
+<body>
+  <div class="container"></div>
+  <div class="parent">
+    <div class="child"></div>
+  </div>     
+  <div class="shadow-container">
+    <!-- <img src="cartoondog.png"> -->
+  </div>
+ 
+
+  
+</body>
+</html>
